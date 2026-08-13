@@ -1,0 +1,74 @@
+<template>
+
+    <lightning-card title="Eligible Jobs">
+
+        <div class="slds-p-around_medium">
+
+            <h2>Eligible Jobs Component</h2>
+
+            <p>
+                Jobs matching the student's current eligibility.
+            </p>
+
+            <!-- JOB CARDS -->
+            <div class="slds-m-top_medium">
+
+                <template
+                    for:each={jobs}
+                    for:item="job">
+
+                    <div
+                        key={job.Id}
+                        class="slds-m-bottom_medium">
+
+                        <c-job-card
+                            job={job}
+                            is-submitting={isSubmitting}
+                            is-submitted={isSubmitted}
+                            onapply={handleApply}
+                            onviewdetails={handleViewDetails}>
+                        </c-job-card>
+
+                    </div>
+
+                </template>
+
+            </div>
+
+            <!-- JOB DETAILS -->
+            <template if:true={selectedJob}>
+
+                <div class="slds-m-top_large">
+
+                    <lightning-card title="Job Details">
+
+                        <div class="slds-p-around_medium">
+
+                            <p>
+                                <strong>Job Title:</strong>
+                                {selectedJob.Name}
+                            </p>
+
+                            <p class="slds-m-top_small">
+                                <strong>Minimum CGPA:</strong>
+                                {selectedJob.Minimum_CGPA__c}
+                            </p>
+
+                            <p class="slds-m-top_small">
+                                <strong>Closing Date:</strong>
+                                {selectedJob.Closing_Date__c}
+                            </p>
+
+                        </div>
+
+                    </lightning-card>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

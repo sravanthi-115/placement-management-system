@@ -1,0 +1,164 @@
+<template>
+    <lightning-card>
+
+        <!-- Header -->
+        <div class="header">
+
+            <img src={logoUrl} alt="Institute Logo" class="logo"/>
+
+            <div>
+                <h1 class="portal-title">
+                    Vishnu Placement Management Portal
+                </h1>
+
+                <p class="portal-subtitle">
+                    Empowering Students for Successful Careers
+                </p>
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            <!-- Welcome Section -->
+
+            <div class="welcome">
+
+                <lightning-icon
+                    icon-name="utility:event"
+                    size="x-small">
+                </lightning-icon>
+
+                <span>
+                    <b>Today's Date :</b> {todayDate}
+                </span>
+
+                <br/><br/>
+
+                <lightning-icon
+                    icon-name="utility:user"
+                    size="x-small">
+                </lightning-icon>
+
+                <span>
+                    <b>Welcome :</b> {studentName}
+                </span>
+
+            </div>
+
+            <!-- Dashboard -->
+
+            <div class="dashboard">
+
+                <div class="card">
+
+                    <lightning-icon
+                        icon-name="standard:people"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>Students</h3>
+
+                    <div class="count">
+                        1500
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <lightning-icon
+                        icon-name="standard:account"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>Companies</h3>
+
+                    <div class="count">
+                        {companies}
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <lightning-icon
+                        icon-name="standard:job_profile"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>Jobs</h3>
+
+                    <div class="count">
+                        {jobs}
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <lightning-icon
+                        icon-name="standard:task"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>Applications</h3>
+
+                    <div class="count">
+                        {applications}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Student Information -->
+
+            <div class="studentCard">
+
+                <h2>Student Information</h2>
+
+                <p><b>Name :</b> {studentName}</p>
+
+                <p><b>Roll Number :</b> {rollNumber}</p>
+
+                <p><b>Department :</b> {department}</p>
+
+                <br/>
+
+                <lightning-button
+                    label="Show Welcome Message"
+                    variant="brand"
+                    onclick={showMessage}>
+                </lightning-button>
+
+                <lightning-button
+                    class="space"
+                    label="Apply Now"
+                    variant="success"
+                    onclick={applyJob}>
+                </lightning-button>
+
+                <br/><br/>
+
+                <p class="message">
+                    {message}
+                </p>
+
+                <p>
+
+                    <b>Status :</b>
+
+                    <span class="status">
+                        {status}
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

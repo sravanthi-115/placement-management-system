@@ -1,0 +1,34 @@
+<template>
+
+    <lightning-card title="Job Card">
+
+        <div class="slds-p-around_medium">
+
+            <p>
+                <strong>Job Title:</strong>
+                {job.Name}
+            </p>
+
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    label="VIEW DETAILS"
+                    variant="neutral"
+                    onclick={handleViewDetails}>
+                </lightning-button>
+
+                <lightning-button
+                    class="slds-m-left_small"
+                    label={buttonLabel}
+                    variant="brand"
+                    onclick={handleApply}
+                    disabled={isButtonDisabled}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

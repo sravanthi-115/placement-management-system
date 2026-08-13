@@ -1,0 +1,62 @@
+<template>
+
+    <lightning-card title="Certification Verification">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                label="Certification Number"
+                value={certificationNumber}
+                onchange={handleChange}
+                placeholder="Enter certification number">
+            </lightning-input>
+
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    variant="brand"
+                    label="Verify Certification"
+                    onclick={handleVerify}
+                    disabled={isLoading}>
+                </lightning-button>
+
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner
+                        alternative-text="Verifying certification">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={hasResult}>
+
+                <div class="slds-m-top_medium">
+
+                    <p>
+                        <strong>Verification Response:</strong>
+                    </p>
+
+                    <pre>{result}</pre>
+
+                </div>
+
+            </template>
+
+            <template if:true={hasError}>
+
+                <div class="slds-m-top_medium slds-text-color_error">
+
+                    <strong>Error:</strong>
+                    {errorMessage}
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>
