@@ -1,60 +1,95 @@
-\# 🚀 Deployment Documentation
+# 🚀 Deployment Guide
 
+## 📌 Deployment Overview
 
-
-\## Deployment Flow
-
-
+The Placement Management System follows a simple and controlled deployment workflow:
 
 ```text
+💻 Local Salesforce Project
+          │
+          ▼
+      🔀 Git
+          │
+          ▼
+     🐙 GitHub
+          │
+          ▼
+   🔍 Review & Validate
+          │
+          ▼
+    🚀 Salesforce CLI
+          │
+          ▼
+☁️ Salesforce Developer Org
+🛠️ Deployment Tools
+Tool	Purpose
+☁️ Salesforce CLI	Deploy and retrieve Salesforce metadata
+🔀 Git	Track source-code changes
+🐙 GitHub	Store and manage project source code
+📦 Salesforce Metadata API	Transfer Salesforce metadata
+🧪 Apex Tests	Verify functionality before deployment
+🚀 Deployment Process
+1️⃣ Develop
 
-Local Salesforce Project
+Build and test Salesforce components locally using:
 
-&#x20;       ↓
+Apex
+Lightning Web Components
+SOQL
+Salesforce Metadata
+2️⃣ Track Changes
 
-Git
+Use Git to track project changes.
 
-&#x20;       ↓
+git status
+git add .
+git commit -m "Update placement management system"
+3️⃣ Push to GitHub
+git push
 
-GitHub
+The GitHub repository acts as the central source-control repository.
 
-&#x20;       ↓
+4️⃣ Deploy to Salesforce
 
-Review
+Deploy Salesforce metadata using Salesforce CLI.
 
-&#x20;       ↓
-
-Deployment
-
-&#x20;       ↓
-
-Salesforce Org
-
-
-
-Deployment Tools
-
-1. Salesforce CLI
-
-2\. Git
-
-3\. GitHub
-
-4\. Salesforce Metadata API
-
-5\. Verification
-
-
+sf project deploy start --source-dir force-app/main/default
+5️⃣ Verify Deployment
 
 After deployment:
 
+✅ Check deployment status
+✅ Verify Apex classes and triggers
+✅ Verify Lightning Web Components
+✅ Verify objects and fields
+✅ Run required Apex tests
+✅ Perform manual functionality testing
+🧪 Post-Deployment Validation
+
+The following areas are verified after deployment:
+
+Area	Verification
+Apex	Classes and triggers compile successfully
+LWC	Components load correctly
+Database	Objects, fields and relationships work
+Automation	Flows and validation rules execute correctly
+Security	Permissions and access are correct
+UI	Lightning pages display correctly
+Business Logic	Application workflow works as expected
+🔄 Deployment Principle
+
+Develop → Test → Commit → Push → Review → Deploy → Verify
+
+This workflow helps maintain a reliable, traceable, and reproducible Salesforce application.
 
 
-1. Verify deployment status
+### This will look much better on GitHub
 
-2\. Run required tests
+Instead of a large empty flow with disconnected text, you'll have:
 
-3\.Verify Salesforce components
-
-4\.Perform manual validation
-
+- 🎨 Clear sections
+- 📊 Professional tables
+- 🔄 Visual deployment workflow
+- 💻 Actual Salesforce CLI commands
+- 🧪 Testing and verification
+- 📌 A concise deployment principle
