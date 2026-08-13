@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Application_After_Closing_Date</fullName>
+    <active>true</active>
+    <description>Prevent students from applying after the job closing date.</description>
+    <errorConditionFormula>Application_Date__c &gt; Job__r.Closing_Date__c</errorConditionFormula>
+    <errorDisplayField>Application_Date__c</errorDisplayField>
+    <errorMessage>Application cannot be submitted after the job closing date.</errorMessage>
+</ValidationRule>

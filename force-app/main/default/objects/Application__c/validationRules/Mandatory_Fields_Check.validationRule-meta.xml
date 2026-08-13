@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mandatory_Fields_Check</fullName>
+    <active>true</active>
+    <description>Ensures mandatory fields are not left blank.</description>
+    <errorConditionFormula>OR(
+    ISBLANK(Student__c),
+    ISBLANK(Job__c),
+    ISBLANK(TEXT(Status__c)),
+    ISBLANK(Application_Date__c)
+)</errorConditionFormula>
+    <errorMessage>Please fill in all mandatory fields before saving.</errorMessage>
+</ValidationRule>
