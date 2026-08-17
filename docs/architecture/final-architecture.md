@@ -6,31 +6,25 @@ The Placement Management System follows a layered Salesforce architecture that s
 
 ## Architecture Diagram
 
-Student
-   │
-   ▼
-Lightning Experience
-   │
-   ▼
-Lightning Web Components
-   │
-   ▼
-Apex Controllers & Services
-   │
-   ├── SOQL / DML
-   ├── Queueable / Batch Apex
-   └── Business Validation
-   │
-   ▼
-Salesforce Data
-(Student, Job, Application, Offer Letter)
-   │
-   ├── Flow
-   ├── Trigger
-   └── Security
-   │
-   ▼
-External Recruitment API
+```mermaid
+flowchart TD
+    A[👨‍🎓 Student] --> B[⚡ Lightning Experience]
+    B --> C[🧩 Lightning Web Components]
+
+    C --> D[🛠️ Apex Controllers]
+    D --> E[📦 Service Layer]
+
+    E --> F[(Salesforce Data)]
+
+    E --> G[SOQL / DML]
+    E --> H[Queueable / Batch Apex]
+
+    F --> I[Flow]
+    F --> J[Trigger]
+    F --> K[Security]
+
+    H --> L[🌐 External Recruitment API]
+```
 
 ## Layers
 
